@@ -1,9 +1,106 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>My Website</title>
-</head>
-<body>
-  <h1>Hello World 🚀</h1>
-</body>
-</html>
+import React from "react";
+import { Phone, Wrench, Smartphone, Battery, Monitor, Headphones } from "lucide-react";
+
+export default function MobileShop() {
+  return (
+    <div className="font-sans bg-gray-50 text-gray-800">
+      {/* Navbar */}
+      <nav className="flex justify-between items-center p-4 bg-black text-white">
+        <h1 className="text-xl font-bold">T tel</h1>
+        <div className="space-x-4">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#products">Products</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="text-center py-16 bg-blue-600 text-white">
+        <h2 className="text-4xl font-bold mb-4">Mobile Repair & Accessories</h2>
+        <p>Your trusted mobile sales & servicing shop</p>
+      </section>
+
+      {/* About */}
+      <section id="about" className="p-8 text-center">
+        <h2 className="text-2xl font-bold mb-4">About Us</h2>
+        <p>
+          T tel is a professional mobile shop offering expert repair services
+          and high-quality accessories. We have years of experience in mobile
+          servicing and customer satisfaction.
+        </p>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="p-8 bg-gray-100">
+        <h2 className="text-2xl font-bold text-center mb-6">Our Services</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <Wrench className="mx-auto mb-2" />
+            <p>Mobile Repair</p>
+          </div>
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <Smartphone className="mx-auto mb-2" />
+            <p>Software Service</p>
+          </div>
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <Monitor className="mx-auto mb-2" />
+            <p>Screen Replacement</p>
+          </div>
+          <div className="p-4 bg-white rounded-2xl shadow">
+            <Battery className="mx-auto mb-2" />
+            <p>Battery Replacement</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="p-8">
+        <h2 className="text-2xl font-bold text-center mb-6">Products</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            "Smartphones",
+            "Headphones",
+            "AirPods",
+            "Speakers",
+            "Neckbands",
+            "Chargers",
+            "Covers",
+          ].map((item, index) => (
+            <div key={index} className="bg-white p-4 rounded-2xl shadow text-center">
+              <Headphones className="mx-auto mb-2" />
+              <p>{item}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="p-8 bg-gray-100 text-center">
+        <h2 className="text-2xl font-bold mb-4">Contact Us</h2>
+        <p className="mb-2 flex justify-center items-center gap-2">
+          <Phone /> +880123456789
+        </p>
+        <a
+          href="https://wa.me/880123456789"
+          className="inline-block mt-4 bg-green-500 text-white px-6 py-2 rounded-xl"
+        >
+          WhatsApp Us
+        </a>
+        <p className="mt-4">Address: Your Shop Location, Bangladesh</p>
+
+        <iframe
+          className="w-full h-64 mt-4 rounded-xl"
+          src="https://maps.google.com/maps?q=dhaka&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+        ></iframe>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white text-center p-4 mt-6">
+        <p>© 2026 T tel. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
